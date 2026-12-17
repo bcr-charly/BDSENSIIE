@@ -1,0 +1,871 @@
+/* ============================================================
+   BDS ENSIIE — v2 · Design system
+   Direction : grille suisse sur fond blanc, filet hairline,
+   accent orange du logo (#F26A21), brun profond (#7A241B),
+   grands chiffres condensés en élément de composition.
+   ============================================================ */
+
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow';
+  src: url('/fonts/barlow-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Barlow Condensed';
+  src: url('/fonts/barlow-condensed-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+
+:root {
+  --fond: #ffffff;
+  --creme: #fff6ec;
+  --creme-2: #fdebd7;
+  --carte: #ffffff;
+  --encre: #2b1408;
+  --encre-doux: #6f4a36;
+  --accent: #f26a21;
+  --accent-fonce: #c94e0e;
+  --brun: #7a241b;
+  --brun-fonce: #4a1710;
+  --bordure: #f0e2d2;
+  --ok: #1e7f4f;
+  --err: #c02626;
+  --rayon: 16px;
+  --ombre: 0 12px 32px rgba(122, 36, 27, 0.10);
+  --conteneur: 1180px;
+  --police-corps: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --police-affichage: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-corps);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent-fonce); }
+
+h1, h2, h3 { line-height: 1.05; margin: 0; }
+
+.conteneur {
+  max-width: var(--conteneur);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- En-tête ---------- */
+
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete-interieur {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-height: 72px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--encre);
+}
+
+.marque img { width: 44px; height: auto; }
+
+.marque-texte {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+
+.marque-texte em {
+  font-style: normal;
+  color: var(--accent);
+  margin-left: 4px;
+  font-size: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.nav-lien {
+  text-decoration: none;
+  color: var(--encre-doux);
+  font-weight: 500;
+  font-size: 15.5px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-lien:hover { color: var(--encre); background: var(--creme); }
+
+.nav-lien.actif {
+  color: var(--encre);
+  border-bottom-color: var(--accent);
+  border-radius: 8px 8px 0 0;
+}
+
+.entete-actions { display: flex; align-items: center; gap: 10px; }
+
+.menu-bouton {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.menu-bouton span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--encre);
+}
+
+/* ---------- Boutons ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--accent-fonce);
+  color: #fff;
+  font-family: var(--police-corps);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border: 1px solid var(--accent-fonce);
+  border-radius: 10px;
+  padding: 12px 22px;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.btn:hover { background: #a83f0a; border-color: #a83f0a; box-shadow: var(--ombre); }
+.btn:active { transform: translateY(1px); }
+
+.btn-secondaire {
+  background: transparent;
+  color: var(--brun);
+  border: 1px solid var(--brun);
+}
+
+.btn-secondaire:hover { background: var(--brun); color: #fff; box-shadow: none; }
+
+.btn-fantome {
+  background: transparent;
+  color: var(--encre);
+  border: 1px solid var(--bordure);
+}
+
+.btn-fantome:hover { background: var(--creme); box-shadow: none; border-color: var(--accent); color: var(--encre); }
+
+.btn-petit { padding: 8px 14px; font-size: 14.5px; border-radius: 8px; }
+.btn-grand { width: 100%; padding: 14px 22px; font-size: 17px; }
+
+.inline { display: inline; margin: 0; }
+
+/* ---------- Héros ---------- */
+
+.hero {
+  background:
+    linear-gradient(var(--creme), var(--creme)),
+    repeating-linear-gradient(90deg, transparent 0 119px, var(--bordure) 119px 120px);
+  border-bottom: 1px solid var(--bordure);
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-interieur {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.4fr 0.6fr;
+  align-items: center;
+  gap: 32px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.patte {
+  position: absolute;
+  right: -40px;
+  top: -60px;
+  width: 380px;
+  height: 380px;
+  fill: none;
+  stroke: var(--creme-2);
+  stroke-width: 6;
+  transform: rotate(18deg);
+  pointer-events: none;
+}
+
+.hero-surtitre {
+  font-family: var(--police-affichage);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+
+.hero-titre {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: clamp(56px, 9vw, 108px);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--brun-fonce);
+}
+
+.hero-baseline {
+  font-size: 20px;
+  color: var(--encre-doux);
+  max-width: 46ch;
+  margin: 18px 0 28px;
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.hero-logo img {
+  width: min(260px, 100%);
+  filter: drop-shadow(0 18px 30px rgba(122, 36, 27, 0.18));
+}
+
+/* ---------- Bandeau statistiques ---------- */
+
+.bande-stats {
+  border-bottom: 1px solid var(--bordure);
+  background: var(--fond);
+}
+
+.bande-stats-interieur {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat {
+  padding: 28px 24px;
+  border-left: 1px solid var(--bordure);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat:first-child { border-left: none; }
+
+.stat-nombre {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: clamp(44px, 5vw, 64px);
+  color: var(--accent);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  color: var(--encre-doux);
+  font-size: 14.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Sections ---------- */
+
+.section { padding: 64px 24px; }
+
+.section-tete {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  border-bottom: 1px solid var(--bordure);
+  padding-bottom: 16px;
+  margin-bottom: 32px;
+}
+
+.section-index {
+  font-family: var(--police-affichage);
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-titre {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: clamp(34px, 4vw, 48px);
+  text-transform: uppercase;
+  color: var(--brun-fonce);
+  flex: 1;
+}
+
+.section-lien {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.section-lien:hover { text-decoration: underline; }
+
+/* ---------- Grilles et cartes ---------- */
+
+.grille-cartes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.grille-membres { grid-template-columns: repeat(5, 1fr); margin-bottom: 32px; }
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre);
+  border-color: var(--accent);
+}
+
+.carte-image { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--creme); }
+
+.carte-image img, .carte-image-haute {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms ease;
+}
+
+.carte:hover .carte-image img { transform: scale(1.05); }
+
+.carte-image-haute { aspect-ratio: 16 / 9; }
+
+.carte-corps { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+.carte-titre {
+  font-family: var(--police-affichage);
+  font-weight: 600;
+  font-size: 26px;
+  text-transform: uppercase;
+  color: var(--brun-fonce);
+}
+
+.carte-texte { margin: 0; color: var(--encre-doux); font-size: 15.5px; flex: 1; }
+
+.carte-corps .btn { align-self: flex-start; margin-top: 6px; }
+
+.etiquette {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--creme-2);
+  color: var(--brun);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.etiquette-prix { background: var(--accent-fonce); color: #fff; }
+
+/* ---------- Actualités ---------- */
+
+.actus-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.actu-carte {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: var(--carte);
+  display: flex;
+  flex-direction: column;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.actu-carte:hover { transform: translateY(-4px); box-shadow: var(--ombre); }
+
+.actu-image { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+
+.actu-corps { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.actu-date {
+  font-family: var(--police-affichage);
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actu-titre { font-size: 21px; font-weight: 700; color: var(--encre); }
+
+.actu-texte { margin: 0; color: var(--encre-doux); font-size: 15.5px; flex: 1; }
+
+.actu-lien { font-weight: 600; text-decoration: none; }
+.actu-lien:hover { text-decoration: underline; }
+
+/* ---------- Membres ---------- */
+
+.membre-carte { text-align: left; }
+
+.membre-photo {
+  aspect-ratio: 1;
+  background: var(--creme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.membre-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.membre-initiale {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: 64px;
+  color: var(--accent);
+}
+
+.membre-role { margin: 0; color: var(--encre-doux); font-size: 14.5px; }
+
+/* ---------- Compétitions ---------- */
+
+.competition-image {
+  aspect-ratio: 16 / 9;
+  background: var(--creme);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.competition-image img { max-height: 70%; width: auto; object-fit: contain; }
+
+/* ---------- Événements ---------- */
+
+.evenement-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--brun);
+  font-size: 14.5px;
+}
+
+/* ---------- Pages ---------- */
+
+.page { min-height: 50vh; }
+
+.page-intro { font-size: 19px; color: var(--encre-doux); max-width: 62ch; margin: -12px 0 32px; }
+
+.page-titre {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: clamp(40px, 6vw, 64px);
+  text-transform: uppercase;
+  color: var(--brun-fonce);
+  margin-bottom: 16px;
+}
+
+.page-sous-titre {
+  font-family: var(--police-affichage);
+  font-weight: 600;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: var(--brun);
+  margin: 32px 0 16px;
+}
+
+.page-texte { color: var(--encre-doux); font-size: 17px; }
+
+.page-etroit { display: grid; place-items: center; padding-top: 72px; padding-bottom: 72px; }
+
+.retour { display: inline-block; margin-bottom: 24px; font-weight: 600; text-decoration: none; }
+.retour:hover { text-decoration: underline; }
+
+/* ---------- Détail sport ---------- */
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.detail-image img {
+  border-radius: var(--rayon);
+  border: 1px solid var(--bordure);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  width: 100%;
+}
+
+.detail-infos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+  margin-top: 28px;
+  border-top: 1px solid var(--bordure);
+  padding-top: 24px;
+}
+
+.detail-sous-titre {
+  font-family: var(--police-affichage);
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.detail-infos p { margin: 0; color: var(--encre-doux); }
+
+.liste { margin: 0; padding-left: 20px; color: var(--encre-doux); }
+
+/* ---------- Adhésion ---------- */
+
+.adhesion {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.adhesion-carte {
+  background: var(--brun);
+  color: #fff;
+  border-radius: var(--rayon);
+  padding: 36px;
+  position: sticky;
+  top: 96px;
+}
+
+.adhesion-montant {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: 72px;
+  margin: 0;
+  line-height: 1;
+  color: #fff;
+}
+
+.adhesion-par { font-size: 26px; color: var(--creme-2); font-weight: 500; }
+
+.adhesion-texte { color: #f7e3d3; margin: 16px 0 24px; }
+
+.adhesion-carte .btn { background: var(--accent-fonce); border-color: var(--accent-fonce); }
+.adhesion-carte .btn:hover { background: #a83f0a; border-color: #a83f0a; }
+
+.liste-coche { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
+
+.liste-coche li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 17px;
+  color: var(--encre);
+}
+
+.liste-coche li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/12px no-repeat;
+}
+
+/* ---------- Formulaires / auth ---------- */
+
+.auth-carte {
+  width: min(460px, 100%);
+  padding: 36px;
+}
+
+.auth-bas { margin: 20px 0 0; font-size: 15px; color: var(--encre-doux); text-align: center; }
+
+.formulaire { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+
+.champ { display: flex; flex-direction: column; gap: 6px; }
+
+.champ label { font-weight: 600; font-size: 14.5px; color: var(--encre); }
+
+.champ input {
+  font: inherit;
+  font-size: 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--fond);
+  color: var(--encre);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.champ input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 106, 33, 0.18);
+}
+
+.champ-aide { margin: 0; font-size: 13.5px; color: var(--encre-doux); }
+
+/* ---------- Bannières ---------- */
+
+.banniere {
+  max-width: var(--conteneur);
+  margin: 20px auto 0;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.banniere-ok { background: #e7f6ee; color: var(--ok); border: 1px solid #bfe6d2; }
+.banniere-erreur { background: #fdecec; color: var(--err); border: 1px solid #f5c9c9; }
+
+/* ---------- Mon compte ---------- */
+
+.compte-grille {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.compte-carte { padding: 28px; margin-bottom: 24px; }
+
+.billets { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px; }
+
+.billet {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 18px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 16px;
+  align-items: center;
+  background: var(--creme);
+}
+
+.billet-qr {
+  width: 148px;
+  height: 148px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid var(--bordure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.billet-qr img { width: 132px; height: 132px; image-rendering: pixelated; }
+
+.billet-corps { display: flex; flex-direction: column; gap: 6px; }
+
+.badge {
+  align-self: flex-start;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.badge-valide { background: #e7f6ee; color: var(--ok); }
+.badge-utilise { background: var(--creme-2); color: var(--brun); }
+
+/* ---------- Scan ---------- */
+
+.scan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.scan-video-conteneur {
+  position: relative;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  background: var(--brun-fonce);
+  aspect-ratio: 4 / 3;
+}
+
+#scan-video { width: 100%; height: 100%; object-fit: cover; }
+
+.scan-aide {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  margin: 0;
+  padding: 10px 14px;
+  background: rgba(43, 20, 8, 0.72);
+  color: #fff;
+  font-size: 14px;
+}
+
+.scan-resultat {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 24px;
+  min-height: 120px;
+}
+
+.scan-resultat .ok { color: var(--ok); font-weight: 700; font-size: 22px; }
+.scan-resultat .ko { color: var(--err); font-weight: 700; font-size: 22px; }
+
+/* ---------- Pied de page ---------- */
+
+.pied {
+  background: var(--brun);
+  color: #f7e3d3;
+  margin-top: 48px;
+}
+
+.pied-interieur {
+  padding-top: 48px;
+  padding-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pied-marque { display: flex; gap: 16px; align-items: center; }
+
+.pied-marque img { width: 56px; height: auto; }
+
+.pied-titre {
+  font-family: var(--police-affichage);
+  font-weight: 700;
+  font-size: 28px;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+}
+
+.pied-texte { margin: 4px 0 0; font-size: 14.5px; color: #eec9b4; max-width: 60ch; }
+
+.pied-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 20px; }
+
+.pied-nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: 15px; }
+.pied-nav a:hover { text-decoration: underline; }
+
+/* ---------- Animation d'apparition ---------- */
+
+.reveler {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.reveler.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveler { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1020px) {
+  .grille-cartes { grid-template-columns: repeat(3, 1fr); }
+  .grille-membres { grid-template-columns: repeat(4, 1fr); }
+  .actus-grille { grid-template-columns: repeat(2, 1fr); }
+  .hero-interieur { grid-template-columns: 1fr; }
+  .hero-logo { display: none; }
+  .patte { right: -120px; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .menu-bouton { display: flex; margin-left: auto; }
+  .entete-interieur { flex-wrap: wrap; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+  .nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: 8px;
+  }
+  .nav.ouvert { display: flex; }
+  .entete-actions { flex-basis: 100%; justify-content: flex-start; }
+  .grille-cartes, .grille-membres, .actus-grille { grid-template-columns: repeat(2, 1fr); }
+  .bande-stats-interieur { grid-template-columns: repeat(2, 1fr); }
+  .stat { border-left: none; border-top: 1px solid var(--bordure); }
+  .stat:nth-child(-n+2) { border-top: none; }
+  .stat:nth-child(even) { border-left: 1px solid var(--bordure); }
+  .detail, .adhesion, .compte-grille, .scan { grid-template-columns: 1fr; }
+  .adhesion-carte { position: static; }
+  .section { padding: 44px 20px; }
+  .section-tete { flex-wrap: wrap; gap: 8px 14px; }
+}
+
+@media (max-width: 460px) {
+  .grille-cartes, .grille-membres, .actus-grille { grid-template-columns: 1fr; }
+  .billet { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .billet-corps { align-items: center; }
+}

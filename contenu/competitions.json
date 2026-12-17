@@ -1,0 +1,22 @@
+[
+  {
+    "nom": "ENSIIE-SPORT",
+    "image": "sport.svg",
+    "description": "ENSIIE-SPORT, la section e-sport du BDS : tournois internes, parties en ligne entre élèves et représentation de l'école sur les compétitions universitaires de jeux vidéo."
+  },
+  {
+    "nom": "Coupe de l'X",
+    "image": "coupe-de-lx.png",
+    "description": "La Coupe de l'X est le tournoi sportif inter-écoles qui réunit chaque année les grandes écoles d'ingénieurs. Le BDS y engage chaque année ses équipes."
+  },
+  {
+    "nom": "TOSS",
+    "image": "toss.png",
+    "description": "Le TOSS (Tournoi Ouvert des Student Sports) est un tournoi étudiant de référence où le BDS défend les couleurs de l'ENSIIE."
+  },
+  {
+    "nom": "FFSU",
+    "image": "ffsu.jpg",
+    "description": "Les compétitions FFSU (Fédération Française du Sport Universitaire) opposent les universités et écoles toute l'année, du départemental aux France universitaires."
+  }
+]
