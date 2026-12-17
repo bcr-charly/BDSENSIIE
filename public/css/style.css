@@ -824,7 +824,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
 }
 
 .pied-sous-titre {
-  color: var(--clair);
+  color: #ffb37a;
   font-weight: 600;
   font-size: 15px;
   margin: 0 0 10px;
