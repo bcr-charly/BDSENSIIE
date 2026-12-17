@@ -1,0 +1,21 @@
+[
+  { "nom": "Ethan", "role": "Président", "photo": "ethan.jpg", "rang": "bureau" },
+  { "nom": "Maxime", "role": "Vice-président", "photo": "maxime.jpg", "rang": "bureau" },
+  { "nom": "Jodie", "role": "Trésorière", "photo": "jodie.jpg", "rang": "bureau" },
+  { "nom": "Joseph", "role": "Secrétaire général · chargé RE", "photo": "joseph.jpg" },
+  { "nom": "Maxime P", "role": "Respo logi · chargé compet", "photo": "maximep.jpg" },
+  { "nom": "Esteban", "role": "Respo compétition", "photo": "esteban.jpg" },
+  { "nom": "Juliette", "role": "Respo comm", "photo": "juliette.jpg" },
+  { "nom": "Martha", "role": "Respo innov · chargé compet", "photo": "martha.jpg" },
+  { "nom": "Mina", "role": "Chargée com · présidente de Dièse", "photo": "mina.jpg" },
+  { "nom": "Julien", "role": "Chargé com", "photo": "julien.jpg" },
+  { "nom": "Baptiste", "role": "Chargé logi", "photo": "baptiste.jpg" },
+  { "nom": "Emma", "role": "Chargée logi", "photo": "emma.jpg" },
+  { "nom": "Loïc", "role": "Chargé com", "photo": "loic.jpg" },
+  { "nom": "Ludivine", "role": "Vice secrétaire", "photo": "ludivine.jpg" },
+  { "nom": "Maël", "role": "Respo RE", "photo": "mael.jpg" },
+  { "nom": "Max", "role": "Chargé logi", "photo": "max.jpg" },
+  { "nom": "Paul", "role": "Respo soirées · chargé innov", "photo": "paul.jpg" },
+  { "nom": "An Lâm", "role": "Chargé com", "photo": "an-lam.jpg" },
+  { "nom": "Charly", "role": "Chargé com · chargé relations RE · respo DSI", "photo": "membre.svg" }
+]

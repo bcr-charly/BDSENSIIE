@@ -1,0 +1,24 @@
+[
+  {
+    "titre": "Sortie ski à Risoul du 24 au 30 janvier",
+    "date": "2026-01-24",
+    "image": "/assets/risoul.jpg",
+    "lien": "/inscrire?evenement=sortie-ski-a-risoul",
+    "texte": "Le BDS organise une sortie ski à Risoul du 24 au 30 janvier 2026. Clique sur cette annonce pour t'inscrire (compte requis)."
+  },
+  {
+    "titre": "Ouverture des inscriptions au week-end d'intégration",
+    "date": "2026-09-14",
+    "texte": "Les inscriptions au week-end d'intégration sont ouvertes. Places limitées : premier arrivé, premier servi."
+  },
+  {
+    "titre": "Résultats de la coupe ENSIIE",
+    "date": "2026-09-02",
+    "texte": "Victoire de l'équipe du BDS en finale de la coupe ENSIIE !"
+  },
+  {
+    "titre": "Reprise des entraînements",
+    "date": "2026-08-28",
+    "texte": "Les entraînements reprennent à la rentrée, à la salle omnisports."
+  }
+]

@@ -1,0 +1,62 @@
+# Déploiement automatique sur Perso3 (ARISE) à chaque push sur main.
+# Le site v2 est une application Node.js écoutant en HTTP sur le port 1443,
+# derrière le reverse proxy Apache de Perso3 (HTTPS côté visiteur).
+#
+# Variables CI/CD à définir (Settings > CI/CD > Variables) :
+#   SSH_PRIVATE_KEY  clé privée SSH de la CI (JAMAIS dans le dépôt)
+#   SSH_HOST         perso3.runner.iiens.net
+#   SSH_USER         ex. assoce_bds
+# Sur le serveur, ~/env-bds.sh (hors dépôt) contient les secrets :
+#   BDS_MYSQL_HOST=mysql.iiens.net  BDS_MYSQL_PORT=3306
+#   BDS_MYSQL_USER / BDS_MYSQL_PASSWORD / BDS_MYSQL_DATABASE  (base de l'asso)
+#   BDS_SESSION_SECRET  secret de signature des cookies de session
+#   BDS_BASE_URL        URL publique du site (contenu des QR codes)
+
+stages:
+  - deploy
+
+deploy_perso3:
+  stage: deploy
+  only:
+    - main
+
+  before_script:
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+    - chmod 600 ~/.ssh/deploy_key
+    - |
+      cat > ~/.ssh/config <<EOF
+      Host production
+        HostName $SSH_HOST
+        User $SSH_USER
+        IdentityFile ~/.ssh/deploy_key
+        IdentitiesOnly yes
+        StrictHostKeyChecking no
+      EOF
+
+  script:
+    - |
+      ssh production << 'EOF'
+        set -e
+        # Le dépôt vit HORS de ~/html (jamais de dépôt publié sur le web).
+        cd ~/site-bds-ensiie
+        git fetch origin
+        git reset --hard origin/main
+        # Dépendance unique : mysql2 (pur JS, node_modules reste sous la limite de $VAR_HOME).
+        npm ci --omit=dev --no-audit --no-fund
+        # Secrets hors du dépôt.
+        [ -f "$HOME/env-bds.sh" ] && . "$HOME/env-bds.sh"
+        mkdir -p "$WEBLOG_DIR"
+        # PM2 (préconfiguré sur Perso3 avec $VAR_HOME/.pm2) relance l'app sur le port 1443.
+        if pm2 describe bds-ensiie >/dev/null 2>&1; then
+          pm2 restart bds-ensiie --update-env
+        else
+          pm2 start server.js --name bds-ensiie --cwd "$PWD" --update-env
+        fi
+        pm2 save
+        echo "déployé : voir $WEBLOG_DIR et pm2 logs bds-ensiie"
+      EOF
+
+  environment:
+    name: production
