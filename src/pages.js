@@ -59,14 +59,18 @@ function carteMembre(m) {
 
 function carteCompetition(c) {
   const image = c.image ? `<img src="/assets/${esc(c.image)}" alt="" loading="lazy">` : '';
-  return `<article class="carte competition-carte">
+  const carte = `<article class="carte competition-carte">
   <div class="competition-image">${image}</div>
   <div class="carte-corps">
     <h3 class="carte-titre">${esc(c.nom)}</h3>
     ${c.periode ? `<span class="etiquette">${esc(c.periode)}</span>` : ''}
     <p class="carte-texte">${esc(c.description)}</p>
+    ${c.lien ? `<span class="btn btn-fantome btn-petit competition-lien">Site officiel ↗</span>` : ''}
   </div>
 </article>`;
+  return c.lien
+    ? `<a class="competition-carte-lien" href="${esc(c.lien)}" target="_blank" rel="noopener">${carte}</a>`
+    : carte;
 }
 
 function carteEvenement(e, compte) {
@@ -116,6 +120,7 @@ function accueil(contenu, compte) {
     <div class="hero-texte">
       <p class="hero-surtitre">Bureau des sports de l'ENSIIE</p>
       <h1 class="hero-titre">Le sport,<br>à fond la caisse.</h1>
+      <p class="hero-slogan">${esc(contenu.site.slogan || '')}</p>
       <p class="hero-baseline">Entraînements, compétitions, sorties et événements : tout le sport étudiant de l'ENSIIE réuni au même endroit.</p>
       <div class="hero-actions">
         <a class="btn" href="/adhesion">Adhérer au BDS</a>
@@ -181,10 +186,19 @@ function pageSport(contenu, sport) {
       <p class="page-texte">${esc(sport.presentation)}</p>
       <div class="detail-infos">
         <div><h2 class="detail-sous-titre">Horaires</h2><p>${esc(sport.horaires)}</p></div>
-        <div><h2 class="detail-sous-titre">Lieu</h2><p>${esc(sport.lieu)}</p></div>
         ${sport.respo && sport.respo !== 'À définir' ? `<div><h2 class="detail-sous-titre">Responsable</h2><p>${esc(sport.respo)}</p></div>` : ''}
         ${comps ? `<div><h2 class="detail-sous-titre">Compétitions</h2><ul class="liste">${comps}</ul></div>` : ''}
       </div>
+      ${sport.lieu ? `<a class="lieu-carte" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(sport.lieu + ', Évry-Courcouronnes')}&" target="_blank" rel="noopener" title="Ouvrir dans Google Maps">
+        <span class="lieu-carte-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        </span>
+        <span class="lieu-carte-texte">
+          <span class="detail-sous-titre">Lieu de rendez-vous</span>
+          <span class="lieu-carte-nom">${esc(sport.lieu)}</span>
+          <span class="lieu-carte-lien">Voir sur Google Maps ↗</span>
+        </span>
+      </a>` : ''}
     </div>
   </div>
 </section>`;

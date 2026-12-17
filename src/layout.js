@@ -66,15 +66,43 @@ ${corps}
 </main>
 <footer class="pied">
   <div class="conteneur pied-interieur">
-    <div class="pied-marque">
-      <img src="/assets/logo.png" alt="" width="56" height="55">
+    <div class="pied-grille">
       <div>
-        <p class="pied-titre">BDS ENSIIE</p>
-        <p class="pied-texte">Le bureau des sports de l'ENSIIE — sports, compétitions, événements et vie étudiante.</p>
+        <div class="pied-marque">
+          <img src="/assets/logo.png" alt="" width="56" height="55">
+          <p class="pied-titre">BDS ENSIIE</p>
+        </div>
+        <p class="pied-texte">Le Bureau Des Sports de l'ENSIIE organise et promeut les activités sportives pour tous les étudiants de l'école.</p>
+        <div class="pied-reseaux">
+          <a href="https://www.instagram.com/bds_ensiie/" aria-label="Instagram du BDS ENSIIE" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.ensiie.fr/" aria-label="Site web de l'école" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <p class="pied-sous-titre">Liens rapides</p>
+        <ul class="pied-liste">${NAV.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul>
+      </div>
+      <div>
+        <p class="pied-sous-titre">Informations</p>
+        <ul class="pied-liste">
+          <li><a href="/#apropos">À propos</a></li>
+          <li><a href="/adhesion">Adhésion</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="pied-sous-titre">Contact</p>
+        <address class="pied-liste pied-contact">
+          <li>1 square de la Résistance<br>91025 Évry-Courcouronnes</li>
+          <li><a href="mailto:info@ensiie.fr">info@ensiie.fr</a></li>
+          <li><a href="tel:+33169367350">+33 (0)1 69 36 73 50</a></li>
+        </address>
       </div>
     </div>
-    <nav class="pied-nav" aria-label="Pied de page">${nav}</nav>
-    <p class="pied-texte">ENSIIE — Évry-Courcouronnes · Contact : bds@ensiie.fr</p>
+    <p class="pied-mention">© ${new Date().getFullYear()} BDS ENSIIE — Le Bureau Des Sports de l'ENSIIE organise et promeut les activités sportives pour tous les étudiants de l'école.</p>
   </div>
 </footer>
 <script src="/vendor/qrcode.min.js" defer></script>

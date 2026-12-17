@@ -7,11 +7,13 @@
   {
     "nom": "Coupe de l'X",
     "image": "coupe-de-lx.png",
+    "lien": "https://bds-site.binets.fr/cdx",
     "description": "La Coupe de l'X est le tournoi sportif inter-écoles qui réunit chaque année les grandes écoles d'ingénieurs. Le BDS y engage chaque année ses équipes."
   },
   {
     "nom": "TOSS",
     "image": "toss.png",
+    "lien": "https://toss.bds-cs.fr",
     "description": "Le TOSS (Tournoi Ouvert des Student Sports) est un tournoi étudiant de référence où le BDS défend les couleurs de l'ENSIIE."
   },
   {
