@@ -119,8 +119,7 @@ function accueil(contenu, compte) {
     ${PATTE}
     <div class="hero-texte">
       <p class="hero-surtitre">Bureau des sports de l'ENSIIE</p>
-      <h1 class="hero-titre">Le sport,<br>à fond la caisse.</h1>
-      <p class="hero-slogan">${esc(contenu.site.slogan || '')}</p>
+      <h1 class="hero-titre">${esc(contenu.site.slogan || '')}</h1>
       <p class="hero-baseline">Entraînements, compétitions, sorties et événements : tout le sport étudiant de l'ENSIIE réuni au même endroit.</p>
       <div class="hero-actions">
         <a class="btn" href="/adhesion">Adhérer au BDS</a>
