@@ -42,21 +42,23 @@
 }
 
 :root {
-  --fond: #ffffff;
-  --creme: #fff6ec;
-  --creme-2: #fdebd7;
-  --carte: #ffffff;
-  --encre: #2b1408;
-  --encre-doux: #6f4a36;
+  color-scheme: dark;
+  --fond: #150d08;
+  --creme: #1d120a;
+  --creme-2: #2c1c10;
+  --carte: #211409;
+  --encre: #f6ead9;
+  --encre-doux: #c9ac93;
   --accent: #f26a21;
   --accent-fonce: #c94e0e;
+  --accent-doux: #f5a55f;
   --brun: #7a241b;
-  --brun-fonce: #4a1710;
-  --bordure: #f0e2d2;
-  --ok: #1e7f4f;
-  --err: #c02626;
+  --brun-fonce: #f3e2cd;
+  --bordure: #4a2d1a;
+  --ok: #4cc38a;
+  --err: #ff7a7a;
   --rayon: 16px;
-  --ombre: 0 12px 32px rgba(122, 36, 27, 0.10);
+  --ombre: 0 12px 32px rgba(0, 0, 0, 0.45);
   --conteneur: 1180px;
   --police-corps: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
   --police-affichage: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
@@ -94,7 +96,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(21, 13, 8, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--bordure);
 }
@@ -197,8 +199,8 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
 
 .btn-secondaire {
   background: transparent;
-  color: var(--brun);
-  border: 1px solid var(--brun);
+  color: var(--accent-doux);
+  border: 1px solid var(--accent-doux);
 }
 
 .btn-secondaire:hover { background: var(--brun); color: #fff; box-shadow: none; }
@@ -263,19 +265,13 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
 .hero-titre {
   font-family: var(--police-affichage);
   font-weight: 700;
-  font-size: clamp(56px, 9vw, 108px);
+  font-size: clamp(38px, 6vw, 74px);
   text-transform: uppercase;
   letter-spacing: 0.01em;
+  line-height: 1.04;
   color: var(--brun-fonce);
-}
-
-.hero-slogan {
-  font-family: var(--police-affichage);
-  font-weight: 600;
-  font-size: clamp(20px, 2.6vw, 28px);
-  color: var(--accent);
-  margin: 16px 0 0;
-  max-width: 40ch;
+  margin: 0;
+  max-width: 18ch;
 }
 
 .hero-baseline {
@@ -289,7 +285,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
 
 .hero-logo img {
   width: min(260px, 100%);
-  filter: drop-shadow(0 18px 30px rgba(122, 36, 27, 0.18));
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
 }
 
 /* ---------- Bandeau statistiques ---------- */
@@ -426,7 +422,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   display: inline-block;
   align-self: flex-start;
   background: var(--creme-2);
-  color: var(--brun);
+  color: var(--accent-doux);
   font-size: 12.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -519,7 +515,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  color: var(--brun);
+  color: var(--accent-doux);
   font-size: 14.5px;
 }
 
@@ -543,7 +539,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   font-weight: 600;
   font-size: 28px;
   text-transform: uppercase;
-  color: var(--brun);
+  color: var(--accent-doux);
   margin: 32px 0 16px;
 }
 
@@ -620,7 +616,7 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   color: #fff;
 }
 
-.adhesion-par { font-size: 26px; color: var(--creme-2); font-weight: 500; }
+.adhesion-par { font-size: 26px; color: #f7d9c2; font-weight: 500; }
 
 .adhesion-texte { color: #f7e3d3; margin: 16px 0 24px; }
 
@@ -691,8 +687,8 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   font-weight: 500;
 }
 
-.banniere-ok { background: #e7f6ee; color: var(--ok); border: 1px solid #bfe6d2; }
-.banniere-erreur { background: #fdecec; color: var(--err); border: 1px solid #f5c9c9; }
+.banniere-ok { background: rgba(76, 195, 138, 0.14); color: var(--ok); border: 1px solid rgba(76, 195, 138, 0.4); }
+.banniere-erreur { background: rgba(255, 122, 122, 0.12); color: var(--err); border: 1px solid rgba(255, 122, 122, 0.4); }
 
 /* ---------- Mon compte ---------- */
 
@@ -743,8 +739,8 @@ h1, h2, h3 { line-height: 1.05; margin: 0; }
   border-radius: 999px;
 }
 
-.badge-valide { background: #e7f6ee; color: var(--ok); }
-.badge-utilise { background: var(--creme-2); color: var(--brun); }
+.badge-valide { background: rgba(76, 195, 138, 0.14); color: var(--ok); }
+.badge-utilise { background: var(--creme-2); color: var(--accent-doux); }
 
 /* ---------- Scan ---------- */
 
